@@ -125,8 +125,21 @@ L'application est disponible sur `http://localhost:5173`. Connecte-toi avec l'ad
 | POST / DELETE | `/api/decodeurs/{id}/chaines?chaine=...` | Ajouter / retirer une chaîne |
 | GET | `/api/notifications/client/{id}` | Notifications d'un client |
 
+## Principes GRASP appliqués
+
+| Principe | Application dans le projet |
+|---|---|
+| **Information Expert** | `Decodeur` gère ses propres chaînes (`ajouterChaine`, `retirerChaine`) et `Client` gère sa liste de décodeurs (`retirerDecodeur`), car ce sont eux qui détiennent les données. |
+| **Controller** | Chaque contrôleur REST reçoit la requête, puis délègue au service sans contenir de logique métier. |
+| **Pure Fabrication** | Les services (`ClientService`, `DecodeurService`, `NotificationService`, etc.) sont des classes techniques qui ne représentent pas un concept du domaine, mais qui gardent les entités simples. |
+| **Indirection** | Les repositories s'interposent entre les services et la base de données, ce qui réduit le couplage. |
+| **Low Coupling / High Cohesion** | Une classe de service par responsabilité : `NotificationService` ne gère que les notifications, `ClientService` que les clients. |
+| **Polymorphism** | `Client` et `Admin` héritent de `Utilisateur` : l'authentification fonctionne de la même façon pour les deux. |
+
 ## Pistes d'amélioration
 
+- Appliquer pleinement Information Expert : `DecodeurService` devrait appeler `redemarrer()` et `eteindre()` de l'entité `Decodeur` plutôt que modifier l'état lui-même.
+- Remplacer le `instanceof Client` du contrôleur d'authentification par du polymorphisme.
 - Hacher les mots de passe (BCrypt) et ajouter une vraie authentification (Spring Security avec JWT).
 - Protéger les routes du front et conserver la session après un rafraîchissement de la page.
 - Ajouter des tests unitaires et d'intégration.
