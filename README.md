@@ -2,7 +2,7 @@
 
 Application web full-stack pour gérer des clients, leurs décodeurs, les chaînes de chaque décodeur et les notifications envoyées aux clients. Elle comprend deux interfaces : une pour l'**administrateur** et une pour le **client**.
 
-Projet de session du cours **INF 1007 – Conception de logiciels** (Université du Québec à Trois-Rivières, session Hiver 2026), réalisé en équipe.
+Projet de session du cours **INF 1007 – Conception de logiciels** (Université du Québec à Trois-Rivières, session Hiver 2026).
 
 ## Fonctionnalités
 
@@ -135,6 +135,16 @@ L'application est disponible sur `http://localhost:5173`. Connecte-toi avec l'ad
 | **Indirection** | Les repositories s'interposent entre les services et la base de données, ce qui réduit le couplage. |
 | **Low Coupling / High Cohesion** | Une classe de service par responsabilité : `NotificationService` ne gère que les notifications, `ClientService` que les clients. |
 | **Polymorphism** | `Client` et `Admin` héritent de `Utilisateur` : l'authentification fonctionne de la même façon pour les deux. |
+
+## Démarche et apprentissages
+
+- **Concevoir avant de coder** : j'ai commencé par une phase d'analyse (backlog priorisé, diagramme de classes, dictionnaire de classes, choix du langage, des frameworks et du type d'application), puis j'ai implémenté en gardant le code cohérent avec cette conception.
+- **Méthode agile inspirée de XP** : itérations courtes d'une à deux semaines, backlog priorisé, auto-revue à la fin de chaque sprint et livraison incrémentale.
+- **Architecture en couches avec Spring Boot** : séparer contrôleurs, services, repositories et entités rend le code plus clair et plus facile à faire évoluer.
+- **Persistance avec JPA / Hibernate** : héritage JOINED, relations OneToMany / ManyToOne, et gestion des relations bidirectionnelles en JSON avec des références nommées (`@JsonManagedReference` / `@JsonBackReference`).
+- **Intégration front-end / back-end** : une API REST consommée par une application React, avec gestion du CORS et de l'état côté client.
+- **Les diagrammes de séquence et le code doivent rester alignés** : en relisant mon code à la fin, j'ai repéré des écarts avec ma conception initiale (par exemple, c'est le service et non l'entité `Decodeur` qui modifie l'état lors d'un redémarrage). Réviser la conception en même temps que le code évite ces dérives.
+- **Notifications** : prévues dans la conception mais seulement simulées dans une première version, elles sont maintenant entièrement implémentées (création, stockage et affichage côté client).
 
 ## Pistes d'amélioration
 
